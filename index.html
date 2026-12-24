@@ -83,6 +83,7 @@ h2{font-size:clamp(2.2rem,5.5vw,3.4rem);font-weight:600;line-height:1.05}
 @media (max-width:700px){.svc{grid-template-columns:minmax(0,1fr);gap:.9rem}.svc .btn{justify-self:start}}
 .when{margin-top:1.6rem;font-weight:600}
 .when span{color:var(--muted);font-weight:400}
+.howto{padding-block:0 3.5rem}.howto video{display:block;width:100%;max-width:820px;aspect-ratio:16/9;background:#171512;border:1.5px solid var(--green);padding:8px;box-sizing:border-box;margin-top:1.2rem}
 
 /* inline booking panel: one shared form that opens inside the service being booked */
 .slot{grid-column:1/-1}
@@ -187,6 +188,13 @@ footer{padding-block:1.6rem;background:var(--green);color:var(--green-ink);font-
       </div>
     </div>
   </div>
+  <section class="howto" id="how">
+    <div class="wrap">
+      <h2 data-i="vidH"></h2>
+      <p class="intro" data-i="vidSub"></p>
+      <video controls preload="metadata" playsinline poster="video/poster.jpg"><source src="video/how-to-book.mp4" type="video/mp4"></video>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -221,6 +229,7 @@ var T = {
   lead:"Book the service you need. Each one is booked on its own, and every request is sent to us on WhatsApp. The price depends on the package you want and the place.",
   cta:"See what you can book",
   svH:"What you can book", svSub:"Press Book on the service you want and its form opens right there. Need two? Book each one separately.",
+  vidH:"How to book", vidSub:"A short video that shows each step, from choosing a service to sending the message on WhatsApp.",
   whenA:"Every service is available for", whenB:"weddings and conferences.",
   occW:"Wedding", occC:"Conference", add:"Book this service", close:"Close", bookPrefix:"Book: ",
   bkH:"Book a service",
