@@ -66,15 +66,15 @@ footer a{color:inherit;text-decoration:none;font-weight:600;display:inline-flex;
 section{padding-block:3.4rem}
 h2{font-size:clamp(2.2rem,5.5vw,3.4rem);font-weight:600;line-height:1.05}
 .intro{color:var(--muted);margin-top:.7rem;max-width:52ch}
-.list{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}
+.list{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem}
 .svc{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);transition:border-color .2s}
 .svc:hover{border-color:var(--green)}
-.svc>div:nth-child(2){padding:1.1rem 1.25rem .9rem;flex:1}
-.svc>.btn{margin:0 1.25rem 1.25rem}
+.svc>div:nth-child(2){padding:1rem 1.1rem .8rem;flex:1}
+.svc>.btn{margin:0 1.1rem 1.1rem}
 .svc.open{grid-column:1/-1;border-color:var(--green)}
 .svc.open .art{max-width:460px}
 .svc.open>.slot{margin:1.25rem 1.25rem 1.25rem}
-.svc h3{font-size:1.7rem;font-weight:600;line-height:1.1}
+.svc h3{font-size:1.5rem;font-weight:600;line-height:1.1}
 .svc p{color:var(--muted);margin-top:.5rem;font-size:.95rem;line-height:1.6}
 .art svg{display:block;width:100%;height:auto;border-radius:2px}
 .logo-img{position:relative}
@@ -86,8 +86,8 @@ h2{font-size:clamp(2.2rem,5.5vw,3.4rem);font-weight:600;line-height:1.05}
 .badge .mk{fill:#fff}
 .badge .arc{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
 .art{overflow:hidden}.art img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line);transition:transform .5s}.svc:hover .art img{transform:scale(1.03)}
-@media (min-width:600px){.svc:last-child,.svc.open{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto}.svc:last-child .art,.svc.open .art{grid-row:1/3;max-width:none}.svc:last-child>div:nth-child(2),.svc.open>div:nth-child(2){align-self:end}.svc:last-child>.btn,.svc.open>.btn{align-self:start;justify-self:start}.svc:last-child>.slot,.svc.open>.slot{grid-column:1/-1}}
-@media (max-width:899px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:600px){.svc.open{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto}.svc.open .art{grid-row:1/3;max-width:none}.svc.open>div:nth-child(2){align-self:end}.svc.open>.btn{align-self:start;justify-self:start}.svc.open>.slot{grid-column:1/-1}}
+@media (max-width:999px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:599px){.list{grid-template-columns:minmax(0,1fr)}}
 .when{margin-top:1.6rem;font-weight:600}
 .when span{color:var(--muted);font-weight:400}
@@ -241,6 +241,8 @@ var SERVICES = [
    d:"Worship and praise songs for wedding ceremonies, church services, prayer and conferences."},
   {id:"band", t:"Musician band",
    d:"A live band with instruments and vocalists, playing for the ceremony, the reception or the conference program."},
+  {id:"sax", t:"Saxophonist",
+   d:"A live saxophone player for the ceremony, the reception dinner or the conference program."},
   {id:"mc", t:"Master of Ceremonies (MC)",
    d:"An MC to host your event, keep the program on time and keep guests engaged."},
   {id:"sound", t:"Sound system",
@@ -323,6 +325,23 @@ function emcee(){
   `<path d='M106 36 L134 36 M104 42 L136 42 M106 48 L134 48' stroke='#7c8a62' stroke-width='2'/><rect x='110' y='54' width='20' height='5' rx='2' fill='${SAGE}'/>`+
   `<path d='M82 30 Q72 42 82 54 M72 24 Q58 42 72 60 M158 30 Q168 42 158 54 M168 24 Q182 42 168 60' stroke='${CREAM}' stroke-width='3' fill='none' stroke-linecap='round'/>`;
 }
+function sax(){
+  var keys='';for(var i=0;i<6;i++){keys+=`<circle cx='122' cy='${74+i*11}' r='3.4' fill='${INK}' stroke='${SAGE}' stroke-width='1.4'/>`;}
+  for(var j=0;j<3;j++){keys+=`<circle cx='134' cy='${82+j*14}' r='2.6' fill='${SAGE}'/>`;}
+  var br='#cdbb7a',brD='#8f7f3f';
+  return `<svg viewBox='0 0 240 180' aria-hidden='true' focusable='false'><defs><linearGradient id='sxBg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#37332d'/><stop offset='1' stop-color='#181613'/></linearGradient><radialGradient id='sxGl' cx='50%' cy='45%' r='55%'><stop offset='0' stop-color='#fff' stop-opacity='.22'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs>`+
+  `<rect width='240' height='180' fill='url(#sxBg)'/><rect width='240' height='180' fill='url(#sxGl)'/>`+
+  diamond(34,36,6)+diamond(210,52,5,.4)+diamond(48,110,4,.4)+diamond(200,120,6,.5)+
+  `<g fill='${CREAM}' opacity='.8'><circle cx='64' cy='30' r='1.8'/><circle cx='186' cy='28' r='1.8'/><circle cx='30' cy='78' r='1.8'/><circle cx='214' cy='86' r='1.8'/></g>`+
+  `<path d='M104 42 Q122 44 122 66' stroke='${brD}' stroke-width='11' fill='none' stroke-linecap='round'/><path d='M104 42 Q122 44 122 66' stroke='${br}' stroke-width='8' fill='none' stroke-linecap='round'/>`+
+  `<path d='M96 38 L88 32' stroke='${INK}' stroke-width='7' stroke-linecap='round'/>`+
+  `<path d='M122 62 L122 128 Q122 160 150 160 Q178 160 178 132 L178 112' stroke='${brD}' stroke-width='18' fill='none' stroke-linecap='round'/>`+
+  `<path d='M122 62 L122 128 Q122 160 150 160 Q178 160 178 132 L178 112' stroke='${br}' stroke-width='14' fill='none' stroke-linecap='round'/>`+
+  `<path d='M122 62 L122 128' stroke='#fff' stroke-width='2' opacity='.35' transform='translate(-3,0)'/>`+
+  `<polygon points='167,112 189,112 202,86 154,86' fill='${br}' stroke='${brD}' stroke-width='2'/><ellipse cx='178' cy='86' rx='24' ry='7' fill='${INK}' stroke='${brD}' stroke-width='2'/>`+
+  keys+
+  `<g transform='translate(0,52)'>`+strip()+`</g></svg>`;
+}
 function cab(x,y,w,h){return `<rect x='${x}' y='${y}' width='${w}' height='${h}' rx='3' fill='url(#mG)' stroke='#4a5540' stroke-width='1.5'/>`;}
 function cone(x,y,r){return `<circle cx='${x}' cy='${y}' r='${r}' fill='#10150b' stroke='#8a967a' stroke-width='2'/><circle cx='${x}' cy='${y}' r='${r*0.55}' fill='#222a19' stroke='#4a5540' stroke-width='1.5'/><circle cx='${x}' cy='${y}' r='${r*0.2}' fill='${SAGE}'/>`;}
 function stack(){
@@ -371,10 +390,10 @@ function keyboardist(){
 }
 function photo(src,alt,pos){return `<img src='${src}' alt='${alt}' loading='lazy' style='object-position:${pos}'>`;}
 var ILLU={
- gakondo:photo('photos/gakondo.jpg','Traditional singer in white Rwandan clothing playing a keyboard at a wedding','50% 32%'),
+ gakondo:photo('photos/gakondo.jpg','Traditional singers: a man in white Rwandan clothing at the keyboard and a woman singing into a microphone at a wedding','50% 46%'),
  gusohora:photo('photos/gusohora.jpg','Singer with a microphone beside the bride and two men in traditional Rwandan wedding clothes','50% 38%'),
  reception:photo('photos/reception.jpg','Woman singing into a vintage microphone at a wedding reception','30% 22%'),
- gospel:photo('photos/gospel.jpg','Gospel singers in black performing at a wedding with white roses','50% 30%'),band:photo('photos/band.jpg','Musician band in black playing guitars, drums and keyboard on a wedding stage','50% 40%'),mc:photo('photos/mc.jpg','Master of Ceremonies in a black suit holding a microphone at a wedding','50% 30%'),
+ gospel:photo('photos/gospel.jpg','Gospel singers in black performing at a wedding with white roses','50% 30%'),band:photo('photos/band.jpg','Musician band in black playing guitars, drums and keyboard on a wedding stage','50% 40%'),sax:sax(),mc:photo('photos/mc.jpg','Master of Ceremonies in a black suit holding a microphone at a wedding','50% 30%'),
  sound:'<div class="logo-img"><img src="photos/sound.jpg" alt="Line array speakers, mixing desk, wireless microphones and amplifiers" loading="lazy"><span class="badge"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9"/><path class="mk" d="M20 11 28 20 20 29 12 20Z"/><path d="M20 16 24 20 20 24 16 20Z"/><path class="arc" d="M8 14Q4.5 20 8 26M32 14Q35.5 20 32 26"/></svg>Impundu.Live</span></div>'};
 
 var openId = null;
